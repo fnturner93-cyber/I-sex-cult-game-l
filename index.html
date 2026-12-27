@@ -8,8 +8,8 @@
 <style>
 :root{--bg:#0a0608;--ink:#f4e9e4;--dim:#b79c96;--gold:#d9a441;--iris:#7fd6a0;--sol:#e8c15a;--wren:#7fc6e8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:-apple-system,Blink if I don't?",sat:{iris:-5},flag:"defiant",next:"n1_4"}]},
- #app{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 #stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
 #cg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
 #ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#2a1418,#0a0608 70%);color:#6b5550;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:24px}
@@ -30,8 +30,6 @@ button.ch:active{background:#ffffff1f}
 #modal .box{background:#140d10;border:1px solid #ffffff22;border-radius:14px;padding:18px;max-width:340px;width:100%}
 #modal h3{margin:0 0 10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
 #modal button{width:100%;margin-top:8px;padding:11px;border-radius:9px;border:1px solid #ffffff22;background:#ffffff0d;color:var(--ink);font-size:14px}
- #app{position:fixed;inset:0;display:flex;flex-direction:column}
-#stage{flex:1 1 auto;min-height:0;position:relative;overflow:hidden;background:#000}
 </style>
 </head>
 <body>
@@ -57,9 +55,7 @@ button.ch:active{background:#ffffff1f}
   </div>
 </div>
 <div id="modal"><div class="box" id="mbox"></div></div>
-
 <script>
- window.onerror=function(m,s,l,c){document.body.innerHTML='<pre style="color:#f88;padding:16px;font-size:12px;white-space:pre-wrap">'+m+'\n'+s+':'+l+':'+c+'</pre>';};
 const GOOGLE_CLIENT_ID = "PASTE_YOUR_CLIENT_ID_HERE";
 const CG={iris:"n1_iris.png",sol:"n2_sol.png",wren:"n3_wren.png",finale:"finale_orgy.png",farbank:"farbank.png",react:"iris_react.png"};
 const STORY={
@@ -108,8 +104,7 @@ f_6:{cg:"finale",who:"",t:"Iris on your mouth, Sol on your cock, Wren behind you
 f_7:{cg:"finale",who:"Iris",t:"Now, Dez. All of it. Every drop.",ch:[{t:"Let go.",sat:{iris:40,sol:40,wren:40},next:"f_8"}]},
 f_8:{cg:"finale",who:"",t:"You spill into Sol with Wren's nails in your back and Iris's thighs clamped around your face. The mask stays on.",next:"f_9"},
 f_9:{cg:"farbank",who:"",t:"You wake on the far bank at dawn. The hut is empty. The mask is on the straw beside you. The waterfall keeps running.",next:"end"}};
-
-let S=null,typing=false,typeTimer=null,curText="",curNode=null,gToken=null;
+ let S=null,typing=false,typeTimer=null,curText="",gToken=null;
 const $=i=>document.getElementById(i);
 const cgEl=$("cg"),phEl=$("ph"),whoEl=$("who"),txtEl=$("txt"),chEl=$("choices");
 const clamp=n=>Math.max(0,Math.min(100,n));
@@ -124,7 +119,7 @@ function finishType(){clearInterval(typeTimer);typing=false;txtEl.textContent=cu
 function go(id){
  if(id==="end")return ending();
  const n=STORY[id];if(!n)return ending();
- curNode=n;S.node=id;
+ S.node=id;
  if(n.day)return dayHub(n);
  if(n.cg)showCG(n.cg);
  meters();
@@ -219,3 +214,4 @@ async function driveSave(){
 </script>
 </body>
 </html>
+      
