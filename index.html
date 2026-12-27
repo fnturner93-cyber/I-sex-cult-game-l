@@ -9,6 +9,60 @@
 :root{--bg:#0a0608;--ink:#f4e9e4;--dim:#b79c96;--gold:#d9a441;--iris:#7fd6a0;--sol:#e8c15a;--wren:#7fc6e8}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:#000;color:var(--ink);font-family:-apple-system,Blink if I don't?",sat:{iris:-5},flag:"defiant",next:"n1_4"}]},
+ #app{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
+#cg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+#ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#2a1418,#0a0608 70%);color:#6b5550;font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:center;padding:24px}
+#hud{position:absolute;top:0;left:0;right:0;display:flex;gap:6px;padding:10px 12px;background:linear-gradient(#000a,#0000);z-index:5}
+.meter{flex:1;height:4px;border-radius:2px;background:#ffffff22;overflow:hidden}
+.meter i{display:block;height:100%;width:0;transition:width .4s}
+#caption{position:relative;padding:14px 16px 6px;background:linear-gradient(#0000,#000c 40%,#000e);min-height:118px}
+#who{font-size:11px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px;font-weight:700}
+#txt{font-size:16px;line-height:1.45;max-height:5.8em;overflow:hidden}
+#txt.narr{font-style:italic;color:var(--dim)}
+#choices{display:flex;flex-direction:column;gap:8px;padding:8px 16px 16px}
+button.ch{width:100%;text-align:left;padding:13px 14px;border-radius:10px;border:1px solid #ffffff22;background:#ffffff0d;color:var(--ink);font-size:15px;line-height:1.3}
+button.ch:active{background:#ffffff1f}
+#tap{position:absolute;inset:0;z-index:4}
+#bar{display:flex;gap:8px;padding:0 16px 10px;font-size:11px;color:var(--dim)}
+#bar button{background:#ffffff0d;border:1px solid #ffffff1a;color:var(--dim);border-radius:8px;padding:6px 10px;font-size:11px}
+#modal{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:20;padding:20px}
+#modal .box{background:#140d10;border:1px solid #ffffff22;border-radius:14px;padding:18px;max-width:340px;width:100%}
+#modal h3{margin:0 0 10px;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+#modal button{width:100%;margin-top:8px;padding:11px;border-radius:9px;border:1px solid #ffffff22;background:#ffffff0d;color:var(--ink);font-size:14px}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <img id="cg" alt="">
+    <div id="ph"></div>
+    <div id="hud">
+      <div class="meter"><i id="m_iris" style="background:var(--iris)"></i></div>
+      <div class="meter"><i id="m_sol" style="background:var(--sol)"></i></div>
+      <div class="meter"><i id="m_wren" style="background:var(--wren)"></i></div>
+    </div>
+    <div id="tap"></div>
+  </div>
+  <div id="caption">
+    <div id="who"></div>
+    <div id="txt"></div>
+  </div>
+  <div id="choices"></div>
+  <div id="bar">
+    <button onclick="openMenu()">MENU</button>
+    <button onclick="showBacklog()">BACKLOG</button>
+  </div>
+</div>
+<div id="modal"><div class="box" id="mbox"></div></div>
+
+<script>
+const GOOGLE_CLIENT_ID = "PASTE_YOUR_CLIENT_ID_HERE";
+const CG={iris:"n1_iris.png",sol:"n2_sol.png",wren:"n3_wren.png",finale:"finale_orgy.png",farbank:"farbank.png",react:"iris_react.png"};
+const STORY={
+n1_1:{cg:"iris",who:"",t:"You wake on the fur rug with the sigil burning under your back. Three women stand over you. The smallest one steps forward.",next:"n1_2"},
+n1_2:{cg:"iris",who:"Iris",t:"regulus von bon dul.",next:"n1_3"},
+n1_3:{cg:"iris",who:"Iris",t:"You don't move unless I say. You don't come unless I say. Understand?",ch:[{t:"Yes.",sat:{iris:10},next:"n1_4"},{t:"And if I don't?",sat:{iris:-5},flag:"defiant",next:"n1_4"}]},
 n1_4:{cg:"iris",who:"Iris",t:"Good. Then watch first. Don't touch. Don't look away.",next:"n1_5"},
 n1_5:{cg:"iris",who:"",t:"She sits on the fur bench and spreads her thighs, and makes you kneel where you can see everything and touch nothing.",next:"n1_6"},
 n1_6:{cg:"iris",who:"Iris",t:"Now your mouth. Use it like you mean it.",ch:[{t:"Eat her out.",sat:{iris:25},next:"n1_7"},{t:"Tease her first.",sat:{iris:15},flag:"tease",next:"n1_7"}]},
